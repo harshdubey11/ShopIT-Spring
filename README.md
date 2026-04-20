@@ -1,22 +1,3 @@
-# ShopIT — Spring Boot Backend
-
-Converted from Express/Node.js + MongoDB to Spring Boot 3 + Spring Data MongoDB.
-
-## Tech Stack
-
-| Node.js (original)        | Spring Boot (converted)              |
-|---------------------------|--------------------------------------|
-| Express                   | Spring Web (REST Controllers)        |
-| Mongoose                  | Spring Data MongoDB + MongoTemplate  |
-| passport-local            | Custom login via PasswordService     |
-| passport-jwt              | JwtAuthFilter + JwtUtil              |
-| express-session           | Stateless JWT (no sessions)          |
-| crypto.pbkdf2 (310000 it) | PBKDF2WithHmacSHA256 (310000 it)     |
-| nodemailer                | Spring Boot Mail (JavaMailSender)    |
-| stripe                    | stripe-java SDK                      |
-| multer                    | Spring MultipartFile                 |
-| cors exposedHeaders       | CorsConfiguration.setExposedHeaders  |
-| mongoose timestamps       | @CreatedDate / @LastModifiedDate     |
 
 ## Project Structure
 
@@ -85,9 +66,6 @@ src/main/java/com/shopit/
 
 ### 1. Configure environment variables
 
-```bash
-cp .env.example .env
-# Fill in your values
 ```
 
 Set them as environment variables before running, or update `application.properties` directly.
@@ -165,13 +143,6 @@ All endpoints match the original Express routes exactly.
 | POST   | /webhook                | Stripe webhook (raw body)       |
 | POST   | /upload                 | Upload file (multipart/form-data)|
 
-## Key Notes
-
-### Password Compatibility
-Passwords are hashed with **PBKDF2WithHmacSHA256** at **310,000 iterations** with a **32-byte key** — identical to the original Node.js `crypto.pbkdf2` call. Existing user passwords from MongoDB are fully compatible.
 
 ### JWT Cookie
 The JWT is read from the `jwt` HttpOnly cookie on every request, exactly matching the original `cookieExtractor` in `common.js`.
-
-### Gmail Setup
-Use a Gmail **App Password** (not your regular password). Enable 2FA on your Google account, then generate an App Password at myaccount.google.com/apppasswords.
